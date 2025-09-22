@@ -1,0 +1,9 @@
+@if(authService.isAuthenticated()){
+  <div (click)="onFavorite(song())">
+    @if(song().favorite){
+      <fa-icon [icon]="['fas','heart']" class="favorite text-primary"></fa-icon>
+    }@else {
+      <fa-icon [icon]="['far','heart']" class="favorite text-primary"></fa-icon>
+    }
+  </div>
+}

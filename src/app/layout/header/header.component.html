@@ -1,0 +1,41 @@
+<nav class=" navbar rounded-top-2 sticky-top bg-dark z-1 p-2">
+  <!--  -->
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <!-- NAVIGATE ICON -->
+      <div class="d-flex align-items-center">
+        <div class="router-icon me-2 rounded-5 border-1 bg-black d-flex align-items-center justify-content-center"
+        (click)="goBackward()">
+          <fa-icon icon="chevron-left" size="2x"></fa-icon>
+        </div>
+        <div class="router-icon me-2 rounded-5 border-1 bg-black d-flex align-items-center justify-content-center"
+        (click)="goForward()">
+          <fa-icon icon="chevron-right" size="2x"></fa-icon>
+        </div>
+      </div>
+      <!-- // NAVIGATE ICON -->
+       <!-- LOGIN-SIGNUP-->
+       <div>
+        @if(!authService.isAuthenticated()){
+          <div class="d-flex justify-content-center align-items-center">
+            <div class="hover-animation">
+              <a (click)="login()" class="me-4">Sign up</a>
+            </div>
+            <a (click)="login()" class="hover-animation btn btn-light">Login</a>
+          </div>
+        }@else {
+          <button (click)="logout()" class="hover-animation btn btn-light me-2">Logout</button>
+          <a>
+            @if(connectedUser.imageUrl !==null){
+              <img [src]="connectedUser.imageUrl" alt="user-avatar" class="avatar" width="35" height="35">
+            }@else{
+              <fa-icon icon="user" class="avatar-unknown"></fa-icon>
+            }
+          </a>
+        }
+       </div> 
+       <!-- // LOGIN-SIGNUP -->
+    </div>
+  </div>
+  <!--  -->
+</nav>
